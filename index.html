@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N&G ABOGADOS | Estudio Jurídico Alcalá de Henares</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #1a2a3a;
+            --accent-color: #c5a059;
+            --text-dark: #333;
+            --bg-gray: #f4f4f4;
+            --star-color: #ffc107;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; line-height: 1.6; color: var(--text-dark); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- Navegación --- */
+        nav { background: var(--primary-color); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: white; text-decoration: none; letter-spacing: 2px; }
+        .logo span { color: var(--accent-color); }
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 25px; }
+        nav ul li a { color: white; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; transition: 0.3s; }
+        nav ul li a:hover { color: var(--accent-color); }
+
+        /* --- Hero Slider --- */
+        .hero-container { position: relative; height: 85vh; overflow: hidden; display: flex; justify-content: center; align-items: center; color: white; text-align: center; }
+        .hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.5s ease-in-out; z-index: 1; }
+        .hero-slide.active { opacity: 1; z-index: 2; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.6); z-index: 3; }
+        .hero-content { position: relative; z-index: 4; padding: 0 20px; }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 15px; }
+        .btn { background: var(--accent-color); color: white; padding: 15px 35px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block; transition: 0.3s; border: 2px solid var(--accent-color); }
+        .btn:hover { background: transparent; color: var(--accent-color); }
+
+        /* --- Secciones --- */
+        section { padding: 90px 10%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.8rem; position: relative; padding-bottom: 20px; }
+        .section-title h2::after { content: ''; width: 70px; height: 3px; background: var(--accent-color); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        /* --- El Despacho --- */
+        .about-container { display: flex; gap: 50px; align-items: center; }
+        .about-image img { width: 100%; max-width: 450px; border-radius: 8px; box-shadow: 20px 20px 0px var(--accent-color); }
+        .about-text { flex: 1; }
+
+        /* --- RESEÑAS (NUEVA SECCIÓN) --- */
+        .reviews-summary { text-align: center; margin-bottom: 40px; }
+        .rating-avg { font-size: 2rem; font-weight: bold; color: var(--primary-color); }
+        .stars-avg { color: var(--star-color); font-size: 1.5rem; }
+        
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .review-card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .review-header { display: flex; align-items: center; margin-bottom: 15px; }
+        
+        /* Avatar tipo Google Maps */
+        .google-avatar { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem; margin-right: 15px; }
+        .bg-v { background-color: #4CAF50; } /* Verde */
+        .bg-b { background-color: #2196F3; } /* Azul */
+        .bg-o { background-color: #FF9800; } /* Naranja */
+        .bg-p { background-color: #9C27B0; } /* Purpura */
+
+        .review-user-info h4 { font-size: 1rem; color: #333; margin-bottom: 2px; }
+        .review-stars { color: var(--star-color); font-size: 0.8rem; }
+        .review-text { font-style: italic; color: #666; font-size: 0.95rem; }
+
+        /* --- Áreas de Trabajo --- */
+        .grid-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .area-card { background: white; padding: 35px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; border-top: 5px solid var(--primary-color); }
+        .area-card:hover { transform: translateY(-10px); border-top-color: var(--accent-color); }
+        .area-card i { font-size: 2rem; color: var(--accent-color); margin-bottom: 15px; }
+
+        /* --- Contacto Ampliado --- */
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .contact-info { background: var(--primary-color); color: white; padding: 50px; }
+        .info-item { display: flex; align-items: center; margin-bottom: 30px; }
+        .info-item i { font-size: 1.5rem; color: var(--accent-color); margin-right: 20px; }
+        
+        .contact-form { padding: 50px; background: #fff; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; }
+        .submit-btn { background: var(--primary-color); color: white; border: none; padding: 15px 30px; border-radius: 5px; cursor: pointer; width: 100%; font-size: 1rem; font-weight: bold; transition: 0.3s; }
+        .submit-btn:hover { background: var(--accent-color); }
+
+        /* --- WhatsApp Flotante --- */
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px; background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; z-index: 1000; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #128c7e; }
+
+        footer { background: #111; color: white; text-align: center; padding: 40px; }
+
+        @media (max-width: 992px) {
+            .about-container, .contact-wrapper { grid-template-columns: 1fr; flex-direction: column; }
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/34626086955" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <nav>
+        <a href="#" class="logo">N&G <span>ABOGADOS</span></a>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#despacho">El Despacho</a></li>
+            <li><a href="#areas">Áreas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header id="inicio" class="hero-container">
+        <div class="hero-slide active" style="background-image: url('https://posicionamientowebnova.com/wp-content/uploads/2017/09/Abogado-Bilbao.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('https://www.unila.edu.mx/wp-content/uploads/2022/06/que-hace-un-abogado-min-scaled.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('https://content.gnoss.ws/carq/imagenes/Documentos/imgsem/5d/5d1d/5d1d0f64-6f26-4a7d-b83b-20c71db87da3/bc6d5c29-35f4-4195-8d8c-744581757916.jpg');"></div>
+        
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="fade-up">
+            <h1>N&G ABOGADOS</h1>
+            <p style="font-size: 1.5rem; margin-bottom: 30px;">Defendemos sus intereses en Alcalá de Henares</p>
+            <a href="#contacto" class="btn">CONSULTA GRATUITA</a>
+        </div>
+    </header>
+
+    <section id="despacho">
+        <div class="about-container">
+            <div class="about-image" data-aos="fade-right">
+                <img src="https://image.jimcdn.com/cdn-cgi/image/width=960%2Cheight=10000%2Cfit=contain%2Cformat=jpg%2C/app/cms/storage/image/path/s4b6086848e71652e/image/i624635534cdf95a7/version/1427486019/image.jpg" alt="Francisco J. Sánchez">
+            </div>
+            <div class="about-text" data-aos="fade-left">
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">El Despacho</h2>
+                <p>Estudio Jurídico creado en el año <strong>2005 por Francisco J. Sánchez Navalpotro</strong>. Nuestra filosofía se basa en un servicio personalizado para hallar la solución jurídica más adecuada.</p>
+                <p>Ubicados en <strong>Alcalá de Henares</strong>, atendemos asuntos en todo el Corredor del Henares, Madrid y Guadalajara con la máxima efectividad.</p>
+                <div style="margin-top: 20px; border-left: 4px solid var(--accent-color); padding-left: 20px;">
+                    <p><strong>Francisco Javier Sánchez Navalpotro</strong><br>
+                    Abogado Colegiado ICAM Nº. 77958 / ICAAH Nº. 4175</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 80px;" data-aos="fade-up">
+            <div class="reviews-summary">
+                <div class="rating-avg">4.8 / 5</div>
+                <div class="stars-avg">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                </div>
+                <p style="color: #666; margin-top: 5px;">Basado en 124 reseñas en Google</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="google-avatar bg-v">J</div>
+                        <div class="review-user-info">
+                            <h4>Juan Carlos M.</h4>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Excelente profesional. Me ayudó con un tema de herencia bastante complejo y siempre estuvo localizable. Muy agradecido por su trato humano."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="google-avatar bg-b">M</div>
+                        <div class="review-user-info">
+                            <h4>Marta Rodríguez</h4>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Tramité mi divorcio con Francisco y todo fue muy rápido y profesional. Te explica las cosas de forma que las entiendes sin tecnicismos raros."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="google-avatar bg-o">L</div>
+                        <div class="review-user-info">
+                            <h4>Luis A. Gil</h4>
+                            <div class="review-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Eficacia 100%. Llevábamos meses con un desahucio paralizado y él lo resolvió en tiempo récord. Sin duda el mejor despacho de Alcalá."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="areas" style="background-color: var(--bg-gray);">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Especialidades</h2>
+        </div>
+        <div class="grid-areas">
+            <div class="area-card" data-aos="zoom-in">
+                <i class="fas fa-gavel"></i>
+                <h3>Civil</h3>
+                <p>Divorcios, Herencias, Contratos y Desahucios.</p>
+            </div>
+            <div class="area-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-user-shield"></i>
+                <h3>Penal</h3>
+                <p>Asistencia al detenido, Denuncias y Violencia de Género.</p>
+            </div>
+            <div class="area-card" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-briefcase"></i>
+                <h3>Laboral</h3>
+                <p>Despidos, Sanciones y Reclamaciones de cantidad.</p>
+            </div>
+            <div class="area-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-passport"></i>
+                <h3>Extranjería</h3>
+                <p>Permisos de residencia y nacionalidad.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="section-title" data-aos="fade-up">
+            <h2>Contacto</h2>
+        </div>
+        <div class="contact-wrapper" data-aos="fade-up">
+            <div class="contact-info">
+                <h3>Información</h3>
+                <p style="margin-bottom: 40px; opacity: 0.8;">Solicite su cita previa o envíenos su consulta.</p>
+                
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Teléfono</strong><br>
+                        <a href="tel:+34626086955" style="color: white; text-decoration: none;">626 086 955</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong><br>
+                        <span>info@abogados-alcala.com</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Despacho</strong><br>
+                        <span>C/ Don Juan I, nº 21, Despacho 5. Alcalá de Henares</span>
+                    </div>
+                </div>
+            </div>
+            
+            <form class="contact-form">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" placeholder="Su nombre..." required>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" placeholder="Su teléfono..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="Su email..." required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea rows="5" placeholder="Cuéntenos su caso..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">ENVIAR MENSAJE</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 N&G ABOGADOS - Alcalá de Henares. Francisco J. Sánchez Navalpotro.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 5000);
+    </script>
+</body>
+</html>
